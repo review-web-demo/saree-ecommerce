@@ -1216,9 +1216,54 @@
     }
     @media (max-width: 760px) {
       .nav-links { display: none; }
-      .site-nav { padding: 14px 20px; }
-      .collection-section { padding: 64px 20px; }
+      .site-nav { padding: 14px 16px; }
+      .nav-brand { font-size: 19px; letter-spacing: 0.14em; }
+      .hide-mob { display: none; }
+
+      /* Section 1: Mobile-centered Story Stage */
+      .layer-watermark { padding-top: 13cqh; }
+      .watermark-text { font-size: clamp(28px, 9.5vw, 56px); letter-spacing: 0.08em; }
+
+      .craft-badge { width: 10.5cqh; }
+      .craft-badge img { width: 6.2cqh; height: 6.2cqh; margin-bottom: 0.6cqh; }
+      .craft-name { font-size: 1.35cqh; }
+      .craft-line { font-size: 1.1cqh; }
+      .craft-badge:nth-child(1) { left: 42% !important; top: 21% !important; }
+      .craft-badge:nth-child(2) { left: 58% !important; top: 21% !important; }
+      .craft-badge:nth-child(3) { left: 42% !important; top: 36% !important; }
+      .craft-badge:nth-child(4) { left: 58% !important; top: 36% !important; }
+      .craft-badge:nth-child(5) { left: 50% !important; top: 50% !important; }
+
+      .reviews-col { left: 50%; transform: translateX(-50%); top: 14cqh; width: 22.5cqw; gap: 2.2cqh; }
+      .review-initial { width: 3.8cqh; height: 3.8cqh; font-size: 1.9cqh; }
+      .review-title { font-size: 1.4cqh; }
+      .review-author { font-size: 1.1cqh; }
+      .review-quote { font-size: 1.2cqh; line-height: 1.35; }
+
+      .final-heading { font-size: 5.8cqh; }
+      .final-eyebrow { font-size: 1.15cqh; letter-spacing: 0.16em; }
+      .story-footer { padding: 14px 16px; font-size: 11px; gap: 10px; }
+
+      /* Section 2: Mobile Showroom Rail */
+      .sr-top-bar { top: 58px; left: 16px; right: 16px; }
+      .sr-label { font-size: 10px; letter-spacing: 0.1em; }
+      .sr-tags { transform: scale(0.78); transform-origin: top left; }
+      .sr-detail-info { gap: 6px; width: 94vw; }
+      .detail-title { font-size: 18px; }
+      .detail-meta { font-size: 12px; }
+      .size-chip { min-width: 34px; height: 30px; padding: 0 7px; font-size: 11px; }
+      .add-bag-btn { height: 38px; padding: 0 22px; font-size: 12px; }
+      .sr-arrow { width: 38px; height: 38px; font-size: 15px; }
+
+      /* E-Commerce Sections */
+      .trust-strip { padding: 16px; gap: 10px 18px; font-size: 10px; justify-content: center; text-align: center; }
+      .collection-section { padding: 56px 16px; }
+      .heritage-section { padding: 56px 16px; }
+      .ecom-footer { padding: 48px 16px 28px; }
       .footer-grid { grid-template-columns: 1fr; }
+      .pdp-topbar { padding: 12px 16px; }
+      .pdp-crumb { display: none; }
+      .pdp-cta-row { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       .ticker-track { animation: none; }
@@ -1327,7 +1372,7 @@
         </div>
       </div>
       <footer class="story-footer" id="storyFooter">
-        <span>PrashalTech Handloom Collective · 6.2 m with blouse</span>
+        <span>PrashalTech Handloom<span class="hide-mob"> Collective · 6.2 m with blouse</span></span>
         <span id="storyFooterRight">Scroll</span>
       </footer>
     </div>
@@ -1716,14 +1761,27 @@
         storyFooter.classList.toggle('is-dark', pBout > 0.55);
         storyFooterRight.textContent = pBout > 0.55 ? 'Free pan-India shipping' : 'Scroll';
 
+        const isMob = window.innerWidth <= 760;
         const pDrop = easeOutQuart(prog(t, 0.4, 1.5));
         heroSaree.style.opacity = prog(t, 0.4, 0.85);
         let sx = lerp(KF.drop.x, KF.hero.x, pDrop);
         let sy = lerp(KF.drop.y, KF.hero.y, pDrop);
         let sh = lerp(KF.drop.h, KF.hero.h, pDrop);
-        if (t > 2.4) { sx = lerp(sx, KF.craft.x, pCraft); sy = lerp(sy, KF.craft.y, pCraft); sh = lerp(sh, KF.craft.h, pCraft); }
-        if (t > 5.2) { sx = lerp(sx, KF.reviews.x, pRevMove); sy = lerp(sy, KF.reviews.y, pRevMove); sh = lerp(sh, KF.reviews.h, pRevMove); }
-        if (t > 8.2) { sx = lerp(sx, KF.boutique.x, pBoutEase); sy = lerp(sy, KF.boutique.y, pBoutEase); sh = lerp(sh, KF.boutique.h, pBoutEase); }
+        if (t > 2.4) {
+          sx = lerp(sx, isMob ? 0.5 : KF.craft.x, pCraft);
+          sy = lerp(sy, isMob ? 0.94 : KF.craft.y, pCraft);
+          sh = lerp(sh, isMob ? 0.34 : KF.craft.h, pCraft);
+        }
+        if (t > 5.2) {
+          sx = lerp(sx, isMob ? 0.5 : KF.reviews.x, pRevMove);
+          sy = lerp(sy, isMob ? 0.93 : KF.reviews.y, pRevMove);
+          sh = lerp(sh, isMob ? 0.34 : KF.reviews.h, pRevMove);
+        }
+        if (t > 8.2) {
+          sx = lerp(sx, KF.boutique.x, pBoutEase);
+          sy = lerp(sy, isMob ? 0.85 : KF.boutique.y, pBoutEase);
+          sh = lerp(sh, isMob ? 0.41 : KF.boutique.h, pBoutEase);
+        }
 
         heroSaree.style.setProperty('--sx', sx); heroSaree.style.setProperty('--sy', sy); heroSaree.style.setProperty('--sh', sh);
         contactShadow.style.setProperty('--sx', sx); contactShadow.style.setProperty('--sy', sy); contactShadow.style.setProperty('--sh', sh);
@@ -1879,11 +1937,11 @@
         const W = showroomEl.clientWidth;
         const H = showroomEl.clientHeight - 40;
         const narrow = W < 720;
-        const top = narrow ? 105 : 112;
-        const infoH = narrow ? 255 : 210;
-        const HO = Math.max(210, Math.min(540, H - top - infoH - 12));
-        const HR = Math.max(200, Math.min(440, 0.48 * H, H - 250));
-        const railY = Math.max(115, Math.min(0.25 * H, H - HR - 135));
+        const top = narrow ? 96 : 112;
+        const infoH = narrow ? 225 : 210;
+        const HO = Math.max(190, Math.min(540, H - top - infoH - 12));
+        const HR = Math.max(185, Math.min(440, 0.46 * H, H - 250));
+        const railY = Math.max(108, Math.min(0.25 * H, H - HR - 135));
         geom = { W, H, narrow, top, infoH, HO, HR, railY };
       };
 
@@ -1922,7 +1980,7 @@
             const boxW = 0.8 * HO;
             el.box.style.width = `${boxW}px`; el.box.style.height = `${HO}px`;
             el.box.classList.remove('no-anim');
-            el.box.style.transform = `translate(${centers[i] - boxW / 2}px, ${railY - 3}px) scale(${scaleRack})`;
+            el.box.style.transform = `translate(${centers[i] - boxW / 2}px, ${railY - 8}px) scale(${scaleRack})`;
             el.box.style.opacity = 1; el.box.style.zIndex = i === hoveredIdx ? 32 : 26;
             const d = Math.abs(centers[i] - W / 2) / halfRack;
             const falloff = 1 - 0.24 * d * d;
@@ -1936,7 +1994,7 @@
           srRackCaption.style.top = `${railY + HR + 24}px`;
           srCaptionText.textContent = hoveredIdx !== -1
             ? `${SAREES[hoveredIdx].name} — ${SAREES[hoveredIdx].colours[chosenColourIdx[hoveredIdx]].label}  ${formatINR(SAREES[hoveredIdx].price)}`
-            : 'Hover a saree to turn it · click to try it on';
+            : (narrow ? 'Tap a saree to try it on' : 'Hover a saree to turn it · click to try it on');
 
           if (hoveredIdx !== -1) setSpotlight(centers[hoveredIdx], railY + 0.44 * HR, 1.25 * slots[hoveredIdx] * compress + 110, 0.92 * HR, railY + 0.45 * HR, 0.62 * totalW + 120, 0.95 * HR, 0.55);
           else setSpotlight(W / 2, railY + 0.42 * HR, 0.56 * totalW + 110, 0.95 * HR, railY + 0.45 * HR, 0.62 * totalW + 120, 0.95 * HR, 0.3);
@@ -1976,8 +2034,8 @@
           srTags.style.left = `${cx + frontW / 2 + 18}px`; srTags.style.top = `${top + 0.03 * HO}px`;
           srDetailInfo.style.top = `${top + HO + 14}px`;
           if (narrow) {
-            prevBtn.style.left = `${cx + frontW / 2 + 18}px`; prevBtn.style.top = `${top + HO - 54}px`;
-            nextBtn.style.left = `${cx + frontW / 2 + 74}px`; nextBtn.style.top = `${top + HO - 54}px`;
+            prevBtn.style.left = '12px'; prevBtn.style.top = `${top + HO * 0.42}px`;
+            nextBtn.style.left = `${W - 50}px`; nextBtn.style.top = `${top + HO * 0.42}px`;
           } else {
             prevBtn.style.left = `${Math.max(24, cx - frontW / 2 - 110)}px`; prevBtn.style.top = `${top + HO * 0.45}px`;
             nextBtn.style.left = `${Math.min(W - 70, cx + frontW / 2 + tagsW + 40)}px`; nextBtn.style.top = `${top + HO * 0.45}px`;
