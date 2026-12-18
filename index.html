@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="PrashalTech">
   <meta name="copyright" content="© 2026 PrashalTech. All UI/UX Rights Reserved.">
+  <link rel="icon" type="image/png" href="img/logo.png">
   <title>PrashalTech — Handwoven Indian Sarees</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,14 +97,22 @@
     }
 
     .nav-brand {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: 23px;
-      letter-spacing: 0.18em;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(239, 236, 230, 0.94);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+      border: 1px solid rgba(37, 35, 31, 0.08);
       text-decoration: none;
-      color: inherit;
       flex-shrink: 0;
-      text-transform: uppercase;
+    }
+
+    .nav-brand img {
+      display: block;
+      height: 22px;
+      width: auto;
     }
 
     .nav-links {
@@ -236,7 +245,7 @@
 
     .watermark-letter { display: inline-block; opacity: 0; will-change: transform, opacity; }
 
-    .layer-badges { z-index: 4; }
+    .layer-badges { z-index: 10; pointer-events: none; }
     .craft-badge {
       position: absolute;
       width: 15cqh;
@@ -246,6 +255,14 @@
       text-align: center;
       transform: translate(-50%, -50%) scale(0);
       opacity: 0;
+      cursor: pointer;
+    }
+    .craft-badge.is-active img {
+      box-shadow: 0 0 0 0.4cqh var(--brass), 0 1cqh 2.2cqh rgba(37, 35, 31, 0.24);
+    }
+    .craft-badge:hover img {
+      transform: scale(1.06);
+      transition: transform 0.2s ease;
     }
     .craft-badge img {
       width: 9.5cqh;
@@ -285,10 +302,10 @@
       background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.05) 58%);
     }
 
-    .layer-final { z-index: 7; display: flex; flex-direction: column; align-items: center; padding-top: 10cqh; text-align: center; pointer-events: auto; }
+    .layer-final { z-index: 7; display: flex; flex-direction: column; align-items: center; padding-top: 15cqh; text-align: center; pointer-events: auto; }
     .final-copy { display: flex; flex-direction: column; align-items: center; opacity: 0; }
-    .final-eyebrow { font-size: 1.35cqh; font-weight: 500; text-transform: uppercase; letter-spacing: 0.24em; color: var(--dark-eyebrow); margin-bottom: 1.6cqh; }
-    .final-heading { font-family: var(--font-display); font-weight: 300; font-size: 7.4cqh; line-height: 1.02; color: var(--dark-text); margin-bottom: 3cqh; }
+    .final-eyebrow { font-size: 1.3cqh; font-weight: 500; text-transform: uppercase; letter-spacing: 0.22em; color: var(--dark-eyebrow); margin-bottom: 1.2cqh; }
+    .final-heading { font-family: var(--font-display); font-weight: 300; font-size: 6.2cqh; line-height: 1.02; color: var(--dark-text); margin-bottom: 2.2cqh; }
     .final-heading em { font-style: italic; }
     .final-pill {
       display: inline-flex; align-items: center; justify-content: center;
@@ -1133,6 +1150,117 @@
     }
 
     /* =======================================================
+       PREMIUM FULL-SCREEN CHECKOUT EXPERIENCE
+       ======================================================= */
+    .co-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(24px);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0.35s ease;
+    }
+    .co-screen.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+    .co-topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 36px;
+      background: rgba(239, 236, 230, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(37, 35, 31, 0.08);
+    }
+    .co-secure { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leaf); }
+
+    .co-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .co-card {
+      background: var(--cream-card);
+      border: 1px solid rgba(37, 35, 31, 0.08);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+    .co-step-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .co-step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--ink); color: var(--cream);
+      font-family: var(--font-ui); font-size: 12px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+
+    .co-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .co-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .co-field label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mute); }
+    .co-field input, .co-field textarea {
+      padding: 10px 12px; border-radius: 8px;
+      border: 1px solid rgba(37, 35, 31, 0.2); background: #fff;
+      font: inherit; font-size: 13px; color: var(--ink);
+    }
+    .co-field textarea { resize: vertical; min-height: 68px; }
+
+    .co-radio-card {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 16px; border-radius: 10px;
+      border: 1px solid rgba(37, 35, 31, 0.16); background: #fff;
+      cursor: pointer; margin-bottom: 10px; transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .co-radio-card.is-selected { border-color: var(--ink); background: rgba(31, 58, 43, 0.05); }
+    .co-radio-left { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+    .co-radio-sub { font-size: 12px; color: var(--mute); font-weight: 400; display: block; margin-top: 2px; }
+
+    .co-summary {
+      position: sticky; top: 86px;
+      background: var(--cream-card);
+      border: 1px solid rgba(37, 35, 31, 0.1);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .co-sum-items { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; max-height: 280px; overflow-y: auto; }
+    .co-sum-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--mute); margin-bottom: 8px; }
+    .co-sum-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; padding-top: 12px; border-top: 1px solid rgba(37,35,31,0.14); margin-top: 8px; }
+
+    .co-confirm {
+      max-width: 560px; margin: 72px auto; padding: 42px 32px;
+      background: var(--cream-card); border-radius: 16px; text-align: center;
+      border: 1px solid rgba(37,35,31,0.1); display: none;
+    }
+    .co-confirm.is-active { display: block; }
+    .co-crest {
+      width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 18px;
+      background: var(--leaf); color: var(--dark-eyebrow);
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .co-topbar { padding: 12px 16px; }
+      .co-secure { display: none; }
+      .co-wrap { grid-template-columns: 1fr; padding: 18px 16px; gap: 20px; }
+      .co-grid-2 { grid-template-columns: 1fr; }
+      .co-summary { position: static; }
+    }
+
+    /* =======================================================
        BAG & CHECKOUT DRAWER
        ======================================================= */
     .bag-scrim {
@@ -1277,7 +1405,7 @@
   <div class="curtain" id="curtain" aria-hidden="true"></div>
 
   <header class="site-nav" id="siteNav">
-    <a href="#story" class="nav-brand">PrashalTech</a>
+    <a href="#story" class="nav-brand" aria-label="PrashalTech Home"><img src="img/logo.png" alt="PrashalTech"></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#story" data-jump="0">Story</a>
       <a href="#showroom">Showroom</a>
@@ -1304,27 +1432,27 @@
           <div class="watermark-text" id="watermarkText"></div>
         </div>
         <div class="layer layer-badges" id="layerBadges">
-          <div class="craft-badge" style="left: 31%; top: 31%;">
+          <div class="craft-badge is-active" data-saree="banarasi" role="button" tabindex="0" style="left: 30%; top: 36%;">
             <img src="img/badge-banarasi.webp" alt="Banarasi Kadhwa Zari weave">
             <span class="craft-name">Banarasi Silk</span>
             <span class="craft-line">Kadhwa zari brocade</span>
           </div>
-          <div class="craft-badge" style="left: 50%; top: 17%;">
+          <div class="craft-badge" data-saree="kanjivaram" role="button" tabindex="0" style="left: 50%; top: 23%;">
             <img src="img/badge-kanjivaram.webp" alt="Kanjivaram temple border silk">
             <span class="craft-name">Kanjivaram</span>
             <span class="craft-line">Pure mulberry silk</span>
           </div>
-          <div class="craft-badge" style="left: 69%; top: 31%;">
+          <div class="craft-badge" data-saree="chanderi" role="button" tabindex="0" style="left: 70%; top: 36%;">
             <img src="img/badge-chanderi.webp" alt="Chanderi sheer silk-cotton">
             <span class="craft-name">Chanderi</span>
             <span class="craft-line">Featherlight sheen</span>
           </div>
-          <div class="craft-badge" style="left: 28%; top: 64%;">
+          <div class="craft-badge" data-saree="organza" role="button" tabindex="0" style="left: 28%; top: 67%;">
             <img src="img/badge-organza.webp" alt="Hand-painted floral Organza">
             <span class="craft-name">Organza</span>
             <span class="craft-line">Translucent floral drape</span>
           </div>
-          <div class="craft-badge" style="left: 72%; top: 64%;">
+          <div class="craft-badge" data-saree="paithani" role="button" tabindex="0" style="left: 72%; top: 67%;">
             <img src="img/badge-paithani.webp" alt="Paithani lotus pallu">
             <span class="craft-name">Paithani</span>
             <span class="craft-line">Handwoven lotus pallu</span>
@@ -1483,7 +1611,9 @@
   <footer class="ecom-footer" id="contact">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand">PrashalTech</div>
+        <div class="footer-brand" style="display:inline-flex; background:var(--cream); padding:8px 16px; border-radius:10px; margin-bottom:14px;">
+          <img src="img/logo.png" alt="PrashalTech" style="display:block; height:26px; width:auto;">
+        </div>
         <p style="font-size:13px; line-height:1.65; color:rgba(244,239,230,0.7);">
           Contemporary heirloom sarees crafted with India's finest handloom clusters.
         </p>
@@ -1642,6 +1772,102 @@
     </div>
   </aside>
 
+  <!-- PREMIUM FULL-SCREEN CHECKOUT -->
+  <div class="co-screen" id="coScreen" aria-hidden="true">
+    <div class="co-topbar">
+      <button type="button" class="pdp-back" id="coBackBtn">← Back to Bag</button>
+      <img src="img/logo.png" alt="PrashalTech" style="height:22px; width:auto;">
+      <span class="co-secure">Encrypted Checkout · Silk Mark</span>
+    </div>
+
+    <div class="co-wrap" id="coWrap">
+      <div>
+        <div class="co-card">
+          <h2 class="co-step-title"><span class="co-step-num">1</span> Delivery Details</h2>
+          <div class="co-grid-2">
+            <div class="co-field"><label for="coFullName">Full Name</label><input type="text" id="coFullName" placeholder="Ananya Sharma" required></div>
+            <div class="co-field"><label for="coPhoneNum">WhatsApp / Phone</label><input type="tel" id="coPhoneNum" placeholder="+91 98765 43210" required></div>
+          </div>
+          <div class="co-field"><label for="coEmail">Email for Invoice &amp; Tracking</label><input type="email" id="coEmail" placeholder="ananya@example.com"></div>
+          <div class="co-field"><label for="coStreet">Street Address &amp; Landmark</label><input type="text" id="coStreet" placeholder="Flat 402, Heritage Residency, Bandra West" required></div>
+          <div class="co-grid-2">
+            <div class="co-field"><label for="coCity">City &amp; State</label><input type="text" id="coCity" placeholder="Mumbai, Maharashtra" required></div>
+            <div class="co-field"><label for="coPin">Pincode</label><input type="text" id="coPin" maxlength="6" placeholder="400050" required></div>
+          </div>
+        </div>
+
+        <div class="co-card">
+          <h2 class="co-step-title"><span class="co-step-num">2</span> Trousseau Packaging</h2>
+          <label class="co-radio-card is-selected" data-pkg="0">
+            <div class="co-radio-left">
+              <input type="radio" name="coPkg" value="0" checked>
+              <div>Signature Muslin Keepsake Bag<span class="co-radio-sub">Breathable pure cotton storage cover</span></div>
+            </div>
+            <strong style="font-size:13px;">Complimentary</strong>
+          </label>
+          <label class="co-radio-card" data-pkg="450">
+            <div class="co-radio-left">
+              <input type="radio" name="coPkg" value="450">
+              <div>Bridal Velvet Trousseau Trunk<span class="co-radio-sub">Handcrafted brass-clasp presentation box</span></div>
+            </div>
+            <strong style="font-size:13px;">+ ₹450</strong>
+          </label>
+          <div class="co-field" style="margin-top:12px; margin-bottom:0;">
+            <label for="coNote">Handwritten Gift Note (Optional)</label>
+            <textarea id="coNote" placeholder="Write a personal message for the recipient..."></textarea>
+          </div>
+        </div>
+
+        <div class="co-card">
+          <h2 class="co-step-title"><span class="co-step-num">3</span> Payment Method</h2>
+          <label class="co-radio-card is-selected" data-pay="UPI / Google Pay">
+            <div class="co-radio-left">
+              <input type="radio" name="coPayMethod" value="UPI / Google Pay" checked>
+              <div>UPI / Google Pay / PhonePe<span class="co-radio-sub">Instant &amp; zero convenience fee</span></div>
+            </div>
+            <span style="font-size:11px; font-weight:700; color:var(--leaf);">INSTANT</span>
+          </label>
+          <label class="co-radio-card" data-pay="Credit / Debit Card">
+            <div class="co-radio-left">
+              <input type="radio" name="coPayMethod" value="Credit / Debit Card">
+              <div>Credit / Debit Card<span class="co-radio-sub">Visa, Mastercard, RuPay, Amex</span></div>
+            </div>
+          </label>
+          <label class="co-radio-card" data-pay="Cash on Delivery">
+            <div class="co-radio-left">
+              <input type="radio" name="coPayMethod" value="Cash on Delivery">
+              <div>Cash on Delivery (COD)<span class="co-radio-sub">Pay in cash or UPI at your doorstep</span></div>
+            </div>
+          </label>
+          <button type="button" class="pdp-buy-btn" style="width:100%; margin-top:10px;" id="coConfirmBtn">Complete Order</button>
+        </div>
+      </div>
+
+      <aside class="co-summary">
+        <h3 style="font-family:var(--font-display); font-size:26px; font-weight:500;">Order Summary</h3>
+        <div class="co-sum-items" id="coSumItems"></div>
+        <div class="coupon-row">
+          <input type="text" id="coCouponInput" placeholder="Coupon code (try PRASHAL10)">
+          <button type="button" id="coApplyCouponBtn">Apply</button>
+        </div>
+        <div class="co-sum-row"><span>Subtotal</span><span id="coSubVal">₹0</span></div>
+        <div class="co-sum-row"><span>Trousseau Packaging</span><span id="coPkgVal">Complimentary</span></div>
+        <div class="co-sum-row"><span>Express Pan-India Shipping</span><span style="color:var(--leaf); font-weight:600;">Complimentary</span></div>
+        <div class="co-sum-row" id="coDiscRow" style="display:none; color:var(--leaf);"><span>Discount (PRASHAL10)</span><span id="coDiscVal">-₹0</span></div>
+        <div class="co-sum-total"><span>Total Payable</span><span id="coGrandVal">₹0</span></div>
+        <p style="font-size:11px; color:var(--mute); margin-top:12px; line-height:1.5;">Silk Mark Certified · 7-day easy exchange · UI/UX Concept by PrashalTech.</p>
+      </aside>
+    </div>
+
+    <div class="co-confirm" id="coConfirmView">
+      <div class="co-crest">✓</div>
+      <div class="sec-eyebrow" style="color:var(--leaf);">Order Confirmed</div>
+      <h2 style="font-family:var(--font-display); font-size:38px; font-weight:500; margin-bottom:10px;">Thank You for Choosing PrashalTech</h2>
+      <p style="font-size:14px; color:var(--mute); line-height:1.6; margin-bottom:24px;" id="coConfirmText"></p>
+      <button type="button" class="bag-checkout" style="padding:0 32px;" id="coDoneBtn">Return to Boutique</button>
+    </div>
+  </div>
+
   <script>
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1693,12 +1919,40 @@
       const storyFooter = document.getElementById('storyFooter');
       const storyFooterRight = document.getElementById('storyFooterRight');
 
+      const heroSareeImg = heroSaree.querySelector('img');
+      const STORY_SAREE_MAP = {
+        banarasi:   { src: 'img/banarasi_model.webp',   fit: 'cover',   bg: 'transparent' },
+        kanjivaram: { src: 'img/kanjivaram_model.webp', fit: 'cover',   bg: 'transparent' },
+        chanderi:   { src: 'img/chanderi_model.webp',   fit: 'cover',   bg: 'transparent' },
+        organza:    { src: 'img/organza_model.webp',    fit: 'cover',   bg: 'transparent' },
+        paithani:   { src: 'img/paithani_front.webp',   fit: 'contain', bg: '#e8e2d7' }
+      };
+      const selectStorySaree = (key, clickedEl) => {
+        const info = STORY_SAREE_MAP[key];
+        if (!info) return;
+        craftBadges.forEach((b) => b.classList.toggle('is-active', b === clickedEl));
+        heroSareeImg.style.transition = 'opacity 0.2s ease';
+        heroSareeImg.style.opacity = '0.25';
+        setTimeout(() => {
+          heroSareeImg.src = info.src;
+          heroSareeImg.style.objectFit = info.fit;
+          heroSaree.style.background = info.bg;
+          heroSareeImg.style.opacity = '1';
+        }, 160);
+      };
+      craftBadges.forEach((b) => {
+        b.addEventListener('click', () => selectStorySaree(b.dataset.saree, b));
+        b.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectStorySaree(b.dataset.saree, b); }
+        });
+      });
+
       const KF = {
         drop:     { x: 0.5,  y: 0.44,  h: 0.48 },
-        hero:     { x: 0.5,  y: 0.815, h: 0.48 },
-        craft:    { x: 0.5,  y: 0.96,  h: 0.68 },
-        reviews:  { x: 0.64, y: 0.85,  h: 0.56 },
-        boutique: { x: 0.5,  y: 0.835, h: 0.45 }
+        hero:     { x: 0.5,  y: 0.825, h: 0.48 },
+        craft:    { x: 0.5,  y: 0.90,  h: 0.54 },
+        reviews:  { x: 0.64, y: 0.85,  h: 0.54 },
+        boutique: { x: 0.5,  y: 0.845, h: 0.41 }
       };
 
       let storyStart = null;
@@ -1730,8 +1984,10 @@
         const pBadgesOut = easeInOutQuart(prog(t, 5.2, 5.8));
         craftBadges.forEach((b, i) => {
           const pIn = prog(t, 3.45 + i * 0.16, 4.0 + i * 0.16);
+          const op = clamp(pIn * 2) * (1 - pBadgesOut);
           b.style.transform = `translate(-50%, -50%) scale(${easeOutBack(pIn) * (1 - pBadgesOut)})`;
-          b.style.opacity = clamp(pIn * 2) * (1 - pBadgesOut);
+          b.style.opacity = op;
+          b.style.pointerEvents = op > 0.25 ? 'auto' : 'none';
         });
 
         const pRevMove = easeInOutQuart(prog(t, 5.2, 6.6));
@@ -2103,12 +2359,13 @@
           if (isOut && b.classList.contains('is-selected')) { b.classList.remove('is-selected'); selectedSize = null; }
         });
 
-        if (reducedMotion) { el.frontBase.style.filter = col.filter; el.sideImg.style.filter = col.filter; isShoving = false; return; }
+        if (reducedMotion) { el.frontBase.style.filter = col.filter; el.sideImg.style.filter = col.filter; el.modelCard.querySelector('img').style.filter = col.filter; isShoving = false; return; }
         el.frontNext.style.filter = col.filter;
         el.frontWrap.classList.remove('is-shoving'); void el.frontWrap.offsetWidth; el.frontWrap.classList.add('is-shoving');
         setTimeout(() => { el.frontNext.style.opacity = 1; el.frontBase.style.opacity = 0; }, 40);
         setTimeout(() => {
           el.frontBase.style.filter = col.filter; el.sideImg.style.filter = col.filter;
+          el.modelCard.querySelector('img').style.filter = col.filter;
           el.frontBase.style.opacity = 1; el.frontNext.style.opacity = 0; el.frontWrap.classList.remove('is-shoving'); isShoving = false;
         }, 1050);
       };
@@ -2162,7 +2419,7 @@
       srStage.addEventListener('pointerleave', () => { if (activeIdx === -1 && hoveredIdx !== -1) { hoveredIdx = -1; layoutShowroom(); } });
       srStage.addEventListener('click', (e) => {
         if (activeIdx !== -1) return;
-        if (hoveredIdx !== -1) { openDetail(hoveredIdx); return; }
+        if (hoveredIdx !== -1 && !geom.narrow) { openDetail(hoveredIdx); return; }
         const rect = srStage.getBoundingClientRect(), px = e.clientX - rect.left;
         let best = 0, bestDist = Infinity;
         itemEls.forEach((el, i) => { const r = el.box.getBoundingClientRect(); const d = Math.abs(px - (r.left - rect.left + r.width / 2)); if (d < bestDist) { bestDist = d; best = i; } });
@@ -2175,6 +2432,18 @@
       nextBtn.addEventListener('click', () => stepDetail(1));
       window.addEventListener('resize', layoutShowroom);
       layoutShowroom();
+
+      // Mobile Auto-Spotlight Tour (since touch screens don't have hover)
+      if (!reducedMotion) {
+        let autoIdx = 0;
+        setInterval(() => {
+          if (geom.narrow && activeIdx === -1) {
+            hoveredIdx = autoIdx;
+            autoIdx = (autoIdx + 1) % SAREES.length;
+            layoutShowroom();
+          }
+        }, 2200);
+      }
 
       /* Dust Canvas */
       if (!reducedMotion) {
@@ -2301,7 +2570,7 @@
         qvMedia.classList.remove('is-hanger', 'is-pallu');
         if (mode === 'model' && s.modelImg) {
           qvImg.src = s.modelImg;
-          qvImg.style.filter = 'none';
+          qvImg.style.filter = col.filter;
         } else if (mode === 'pallu') {
           qvImg.src = `img/${s.id}_front.webp`;
           qvImg.style.filter = col.filter;
@@ -2421,8 +2690,8 @@
           img: qvSaree.modelImg || `img/${qvSaree.id}_front.webp`
         });
         closeQuickView();
-        toggleBag(true);
-        if (openCheckout) setDrawerStep('checkout');
+        if (openCheckout) openFullCheckout();
+        else toggleBag(true);
       };
 
       document.getElementById('qvAddBtn').addEventListener('click', () => addPdpToBag(false));
@@ -2513,17 +2782,81 @@
         renderBag();
       });
 
-      document.getElementById('checkoutBtn').addEventListener('click', () => {
-        if (bag.length > 0) setDrawerStep('checkout');
-      });
-      document.getElementById('backToBagBtn').addEventListener('click', () => setDrawerStep('bag'));
+      const coScreen = document.getElementById('coScreen');
+      const coWrap = document.getElementById('coWrap');
+      const coConfirmView = document.getElementById('coConfirmView');
+      let pkgFee = 0;
+      let selectedPayMethod = 'UPI / Google Pay';
 
-      document.getElementById('placeOrderBtn').addEventListener('click', () => {
-        const ref = 'PT-2026-' + Math.floor(1000 + Math.random() * 9000);
-        document.getElementById('orderRefText').textContent = `Order #${ref} placed via ${document.getElementById('coPay').value}. Confirmation sent to ${document.getElementById('coPhone').value || 'your WhatsApp'}.`;
-        bag = []; discountPct = 0; saveBag(); renderBag();
-        setDrawerStep('success');
+      const renderCheckoutSummary = () => {
+        const listEl = document.getElementById('coSumItems');
+        listEl.innerHTML = '';
+        let sub = 0;
+        bag.forEach((item) => {
+          sub += item.price;
+          const row = document.createElement('div');
+          row.className = 'bag-item';
+          row.innerHTML = `<img src="${item.img || `img/${item.id}_front.webp`}" alt="${item.name}"><div class="bag-item-info"><div class="bag-item-name">${item.name}</div><div class="bag-item-sub">${item.colour} · ${item.size}</div><div class="bag-item-price">${formatINR(item.price)}</div></div>`;
+          listEl.appendChild(row);
+        });
+        const disc = Math.round(sub * discountPct);
+        const grand = Math.max(0, sub - disc + pkgFee);
+        document.getElementById('coSubVal').textContent = formatINR(sub);
+        document.getElementById('coPkgVal').textContent = pkgFee > 0 ? formatINR(pkgFee) : 'Complimentary';
+        document.getElementById('coDiscRow').style.display = disc > 0 ? 'flex' : 'none';
+        document.getElementById('coDiscVal').textContent = `-${formatINR(disc)}`;
+        document.getElementById('coGrandVal').textContent = formatINR(grand);
+        document.getElementById('coConfirmBtn').textContent = `Complete Order — ${formatINR(grand)}`;
+      };
+
+      const openFullCheckout = () => {
+        if (bag.length === 0) return;
+        toggleBag(false);
+        coWrap.style.display = 'grid';
+        coConfirmView.classList.remove('is-active');
+        renderCheckoutSummary();
+        coScreen.scrollTop = 0;
+        coScreen.classList.add('is-open');
+      };
+
+      document.getElementById('checkoutBtn').addEventListener('click', openFullCheckout);
+      document.getElementById('coBackBtn').addEventListener('click', () => { coScreen.classList.remove('is-open'); toggleBag(true); });
+
+      document.querySelectorAll('[data-pkg]').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('[data-pkg]').forEach((x) => x.classList.toggle('is-selected', x === card));
+          pkgFee = parseInt(card.dataset.pkg, 10) || 0;
+          renderCheckoutSummary();
+        });
       });
+
+      document.querySelectorAll('[data-pay]').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('[data-pay]').forEach((x) => x.classList.toggle('is-selected', x === card));
+          selectedPayMethod = card.dataset.pay;
+        });
+      });
+
+      document.getElementById('coApplyCouponBtn').addEventListener('click', () => {
+        const code = document.getElementById('coCouponInput').value.trim().toUpperCase();
+        discountPct = code === 'PRASHAL10' ? 0.1 : 0;
+        renderBag();
+        renderCheckoutSummary();
+      });
+
+      document.getElementById('coConfirmBtn').addEventListener('click', () => {
+        const ref = 'PT-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const name = document.getElementById('coFullName').value.trim() || 'Valued Guest';
+        const city = document.getElementById('coCity').value.trim() || 'India';
+        document.getElementById('coConfirmText').textContent = `Thank you, ${name}. Order #${ref} is confirmed via ${selectedPayMethod}. Your handloom parcel will be dispatched to ${city} within 24 hours.`;
+        bag = []; discountPct = 0; pkgFee = 0; saveBag(); renderBag();
+        coWrap.style.display = 'none';
+        coConfirmView.classList.add('is-active');
+      });
+
+      document.getElementById('coDoneBtn').addEventListener('click', () => coScreen.classList.remove('is-open'));
+      document.getElementById('backToBagBtn').addEventListener('click', () => setDrawerStep('bag'));
+      document.getElementById('placeOrderBtn').addEventListener('click', openFullCheckout);
 
       document.getElementById('continueShopBtn').addEventListener('click', () => toggleBag(false));
 
