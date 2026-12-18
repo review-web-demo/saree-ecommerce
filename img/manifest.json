@@ -1,0 +1,42 @@
+{
+  "banarasi_front": [
+    443,
+    1000
+  ],
+  "banarasi_side": [
+    124,
+    1000
+  ],
+  "kanjivaram_front": [
+    489,
+    1000
+  ],
+  "kanjivaram_side": [
+    137,
+    1000
+  ],
+  "chanderi_front": [
+    460,
+    1000
+  ],
+  "chanderi_side": [
+    129,
+    1000
+  ],
+  "organza_front": [
+    460,
+    1000
+  ],
+  "organza_side": [
+    129,
+    1000
+  ],
+  "paithani_front": [
+    392,
+    1000
+  ],
+  "paithani_side": [
+    110,
+    1000
+  ]
+}
